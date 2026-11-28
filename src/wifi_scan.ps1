@@ -755,10 +755,10 @@ function Format-NetworkTable {
         @{ Label = '*';        Expression = { & $paint ($_.in_use ? '*' : '') (& $rowAnsi $_) } }
         @{ Label = 'SSID';     Expression = { & $paint ($_.ssid ? $_.ssid : '<hidden>') ($_.ssid ? (& $rowAnsi $_) : ($_.in_use ? "`e[1;36m" : "`e[2m")) } }
         @{ Label = 'BSSID';    Expression = { & $paint ($_.bssid ? $_.bssid : '-') (& $rowAnsi $_) } }
-        @{ Label = 'BAND';     Expression = { & $paint ($_.band ? $_.band : '-') (& $rowAnsi $_) } }
+        @{ Label = 'BAND';     Expression = { & $paint ($_.band ? ($_.band -replace '^(\d+)\s+GHz$', '$1.0 GHz') : '-') (& $rowAnsi $_) } }
         @{ Label = 'CH';       Alignment = 'Right'; Expression = { & $paint ($null -ne $_.channel ? [string]$_.channel : '-') (& $rowAnsi $_) } }
-        @{ Label = 'FREQ';     Alignment = 'Right'; Expression = { & $paint ($null -ne $_.freq_mhz ? "$($_.freq_mhz) MHz" : '-') (& $rowAnsi $_) } }
-        @{ Label = 'RATE';     Alignment = 'Right'; Expression = { & $paint ($_.rate ? $_.rate : '-') (& $rowAnsi $_) } }
+        @{ Label = 'FREQ';     Expression = { & $paint ($null -ne $_.freq_mhz ? "$($_.freq_mhz) MHz" : '-') (& $rowAnsi $_) } }
+        @{ Label = 'RATE';     Expression = { & $paint ($_.rate ? $_.rate : '-') (& $rowAnsi $_) } }
         @{ Label = 'SIGNAL';   Alignment = 'Right'; Expression = { $s = ($ShowDetails -and $null -ne $_.signal_dbm) ? "$($_.signal)% ($([Math]::Round([double]$_.signal_dbm).ToString('0', $script:Invariant)) dBm)" : "$($_.signal)%"; & $paint $s (& $sigAnsi $_) } }
         @{ Label = 'BARS';     Expression = { & $paint (Get-SignalBars ([int]$_.signal) $uFlag) (& $sigAnsi $_) } }
         @{ Label = 'SECURITY'; Expression = { & $paint ($_.security ? $_.security : 'Open') (& $rowAnsi $_) } }
